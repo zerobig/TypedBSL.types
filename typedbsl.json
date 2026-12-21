@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "metadata": "../TypedBSL.1c/SSL_3_2_1_619.xml",
+  "modules": [
+    {
+      "file": "extern/СтроковыеФункцииКлиентСервер.d.tbsl",
+      "name": "СтроковыеФункцииКлиентСервер",
+      "external": true,
+      "target": "CommonModule.СтроковыеФункцииКлиентСервер"
+    },
+    {
+      "file": "extern/УправлениеКонтактнойИнформацией.d.tbsl",
+      "name": "УправлениеКонтактнойИнформацией",
+      "external": true,
+      "target": "CommonModule.УправлениеКонтактнойИнформацией"
+    },
+    {
+      "file": "common/ПримерОбщегоМодуляСервер.tbsl",
+      "kind": "server-common",
+      "name": "ПримерОбщегоМодуляСервер"
+    }
+  ]
+}
