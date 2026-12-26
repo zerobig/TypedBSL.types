@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "typedbsl-types-connector",
+  "modules": [
+    {
+      "file": "КоннекторHTTP.d.tbsl",
+      "name": "КоннекторHTTP",
+      "external": true,
+      "target": "CommonModule.КоннекторHTTP"
+    },
+    {
+      "file": "common/ПримерИспользованияКоннектора.tbsl",
+      "kind": "server-common",
+      "name": "ПримерИспользованияКоннектора"
+    }
+  ]
+}
