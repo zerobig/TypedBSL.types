@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "typedbsl-types-s3-ssl",
+  "metadata": "../../TypedBSL.1c/SSL_3_2_1_619.xml",
+  "modules": [
+    {
+      "file": "s3_API.d.tbsl",
+      "name": "s3_API",
+      "external": true,
+      "target": "CommonModule.s3_API"
+    },
+    {
+      "file": "common/ПримерИспользованияS3.tbsl",
+      "kind": "server-common",
+      "name": "ПримерИспользованияS3"
+    }
+  ]
+}
