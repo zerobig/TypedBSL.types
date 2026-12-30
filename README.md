@@ -29,7 +29,7 @@
 [`zerobig/TypedBSL.registry`](https://github.com/zerobig/TypedBSL.registry):
 `typedbsl-types-bsp`, `typedbsl-types-connector`, `typedbsl-types-s3-ssl`.
 Модули-примеры (`common/*.tbsl`) помечены в манифестах `"publish": false`, поэтому
-в проект потребителя они не поставляются — только декларации.
+в сборку потребителя не попадают — подключаются только декларации.
 
 ### `bsp/`
 
@@ -219,7 +219,7 @@ typedbsl package add typedbsl-types-s3-ssl
 дописывается в `.gitignore` командой `typedbsl --init`). Компилятор читает только
 lock и в сеть не ходит. Декларации пакета подключаются как внешние
 (`external: true`), модули-примеры (`common/*.tbsl`, `"publish": false` в манифесте
-пакета) потребителю не поставляются, `metadata` и `tests` пакета игнорируются —
+пакета) в сборку потребителя не попадают, `metadata` и `tests` пакета игнорируются —
 состав полей ссылочных типов берётся из выгрузки потребителя. Обновление —
 `typedbsl package update`, подробности —
 [docs/packages.md](https://github.com/zerobig/TypedBSL/blob/main/docs/packages.md)
@@ -308,9 +308,10 @@ JSON-схемой, а hover на `СтроковыеФункцииКлиентС
 [`zerobig/TypedBSL.registry`](https://github.com/zerobig/TypedBSL.registry)
 записями `packages/<имя>.json` (версия → коммит, `path`, `contentHash`, `size`,
 `files`). Запись собирается командой из корня репозитория и считается по
-**закоммиченным** файлам (`git ls-files`), поэтому рабочая копия перед публикацией
-должна быть чистой, а коммит — запушен (CI каталога скачивает архив коммита с
-GitHub и сверяет `contentHash`):
+**закоммиченным** файлам каталога пакета (`git ls-files` — включая примеры с
+`publish: false`: они входят в архив и `contentHash`, но в сборку потребителя не
+попадают), поэтому рабочая копия перед публикацией должна быть чистой, а коммит —
+запушен (CI каталога скачивает архив коммита с GitHub и сверяет `contentHash`):
 
 ```bash
 cd bsp       && typedbsl package publish --version 0.1.1 --out ../typedbsl-types-bsp.json
