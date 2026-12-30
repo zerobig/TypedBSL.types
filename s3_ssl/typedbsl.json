@@ -12,7 +12,8 @@
     {
       "file": "common/ПримерИспользованияS3.tbsl",
       "kind": "server-common",
-      "name": "ПримерИспользованияS3"
+      "name": "ПримерИспользованияS3",
+      "publish": false
     }
   ]
 }
